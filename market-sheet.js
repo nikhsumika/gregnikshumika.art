@@ -304,7 +304,6 @@
     h += kpi("Sales recorded", int(ALL.sales), `On Tezos and Ethereum since ${ALL.firstSale}`, `=COUNTA(Sales!A2:A${N})`);
     h += kpi("Collectors", int(ALL.collectors), "Different wallets that have collected the work", `=COUNTA(UNIQUE(Sales!G2:G${N}))`);
     h += kpi("Sales growth, 12 months", pct(k.yoy), "The last 12 months compared with the 12 months before", `=SUMIFS(Sales!${M}:${M},Sales!A:A,">="&EDATE(TODAY(),-12))/SUMIFS(Sales!${M}:${M},Sales!A:A,">="&EDATE(TODAY(),-24),Sales!A:A,"<"&EDATE(TODAY(),-12))-1`, k.yoy >= 0 ? "cf-good" : "");
-    h += kpi("Median sale", money(k.median), `${ALL.worksSold} different works have sold`, `=MEDIAN(Sales!${M}2:${M}${N})`);
     h += kpi("Highest sale", money(k.best.v), `${k.best.title} · ${k.best.date}`, `=MAX(Sales!${M}2:${M}${N})`);
     h += kpi(`Normalized price growth (${NAME[cur]})`, pct(g[cur].g) + "/yr", `Yearly price growth, adjusted for which works sold · ${others} · from ${int(ALL.pairs)} sales`, `=EXP(SLOPE(LN(Sales!${M}2:${M}${N}),Sales!YEARS))-1`, g[cur].g >= 0 ? "cf-good" : "");
     h += kpi("XTZ price", usd(coins.xtz.now), `${usd(coins.xtz.first)} at the first sale · prices in tez rose faster than the coin fell`, `=COINBASE("XTZ-USD","${coins.xtz.date}")`);
@@ -330,8 +329,7 @@
     const n = (key) => (F.base.find((b) => b.key === key) || {}).n;
     const ABOUT_ROW = {
       sr: { note: `Median of ${n("sr")} SuperRare 1/1 sales in ${Y0}`, f: `=MEDIAN(IF((Sales!C:C="Ethereum")*${inYear},Sales!F:F))${toCur}` },
-      tzw: { note: `Median of ${n("tzw")} Tezos edition runs sold in ${Y0}, all editions together`, f: `=MEDIAN(Works${Y0}!PRICE*Works${Y0}!EDITIONS)${toCur}` },
-      ed: { note: `Median of ${n("ed")} Tezos edition sales in ${Y0}`, f: `=MEDIAN(IF((Sales!C:C="Tezos")*(Sales!D:D>1)*${inYear},Sales!F:F))${toCur}` },
+      tzw: { note: `Median of ${n("tzw")} edition works sold in ${Y0}: highest edition price × editions outstanding`, f: `=MEDIAN(MAXIFS(Sales!F:F,Sales!B:B,Works${Y0}!TOKEN)*Works${Y0}!OUTSTANDING)${toCur}` },
     };
     h += head([`Value (${NAME[cur]})`, { v: `${Y0} median`, cls: "r" }, ...HORIZONS.map((t) => ({ v: String(yr(t)), cls: "r" })), { v: "", span: 3 }]);
     F.base.filter((b) => ABOUT_ROW[b.key]).forEach((b) => {
@@ -350,10 +348,10 @@
 
     // Yearly table
     h += section("By year", `In ${NAME[cur]}`);
-    h += head(["Year", { v: "Sales", cls: "r" }, { v: "Collectors", cls: "r" }, { v: "Median sale", cls: "r" }, { v: "Top sale", cls: "r" }, { v: "", span: 3 }]);
+    h += head(["Year", { v: "Sales", cls: "r" }, { v: "Collectors", cls: "r" }, { v: "Top sale", cls: "r" }, { v: "", span: 4 }]);
     V().yearly.forEach((y) => {
       const partial = y.year === ALL.firstSale.slice(0, 4) ? " (from Aug)" : y.year === ALL.asOf.slice(0, 4) ? " (to date)" : "";
-      h += row([{ v: y.year + partial, cls: "mk-k" }, { v: int(y.sales), num: true }, { v: int(y.collectors), num: true }, { v: money(y.median), num: true }, { v: money(y.top), num: true }, { v: "", span: 3 }]);
+      h += row([{ v: y.year + partial, cls: "mk-k" }, { v: int(y.sales), num: true }, { v: int(y.collectors), num: true }, { v: money(y.top), num: true }, { v: "", span: 4 }]);
     });
     h += blank();
 

@@ -1,26 +1,26 @@
 window.MARKET = {
- "asOf": "2026-11-11",
+ "asOf": "2026-11-15",
  "firstSale": "2024-08-18",
- "sales": 1848,
+ "sales": 1850,
  "buybacks": 50,
- "collectors": 275,
- "worksSold": 303,
- "pairs": 1757,
+ "collectors": 276,
+ "worksSold": 304,
+ "pairs": 1758,
  "growth": {
   "usd": {
-   "g": 0.7732,
-   "lo": 0.6277,
-   "hi": 0.9317
+   "g": 0.7735,
+   "lo": 0.6278,
+   "hi": 0.9322
   },
   "eth": {
-   "g": 0.8741,
-   "lo": 0.7236,
-   "hi": 1.0378
+   "g": 0.8745,
+   "lo": 0.7237,
+   "hi": 1.0385
   },
   "xtz": {
-   "g": 1.8521,
-   "lo": 1.6238,
-   "hi": 2.1004
+   "g": 1.8526,
+   "lo": 1.6239,
+   "hi": 2.1013
   }
  },
  "index": [
@@ -89,7 +89,7 @@ window.MARKET = {
   },
   {
    "q": "2026 Q4",
-   "n": 20,
+   "n": 21,
    "usd": 281.8,
    "eth": 273.5,
    "xtz": 622.4
@@ -114,30 +114,30 @@ window.MARKET = {
  },
  "coins": {
   "eth": {
-   "now": 2050.58,
+   "now": 1826.72,
    "first": 2612.68,
-   "date": "2026-11-10",
+   "date": "2026-11-15",
    "growth": 0.1
   },
   "xtz": {
-   "now": 0.2458,
+   "now": 0.2149,
    "first": 0.646,
-   "date": "2026-11-10",
+   "date": "2026-11-15",
    "growth": 0.04
   }
  },
  "views": {
   "usd": {
    "kpi": {
-    "volume": 9237.0,
-    "primary": 7736.73,
-    "secondary": 1500.27,
-    "tezos": 6851.41,
-    "ethereum": 2385.59,
-    "last12": 4427.15,
-    "prev12": 3300.16,
-    "yoy": 0.3415,
-    "median": 2.25,
+    "volume": 9442.08,
+    "primary": 7937.67,
+    "secondary": 1504.41,
+    "tezos": 6855.55,
+    "ethereum": 2586.53,
+    "last12": 4620.41,
+    "prev12": 3288.26,
+    "yoy": 0.4051,
+    "median": 2.26,
     "best": {
      "v": 351.16,
      "title": "Mirum Ex Machina",
@@ -364,11 +364,11 @@ window.MARKET = {
     },
     {
      "m": "2026-11",
-     "tz": 9.56,
-     "eth": 0.0,
-     "n": 7,
-     "ntz": 7,
-     "neth": 0
+     "tz": 13.7,
+     "eth": 200.94,
+     "n": 9,
+     "ntz": 8,
+     "neth": 1
     }
    ],
    "yearly": [
@@ -394,12 +394,12 @@ window.MARKET = {
     },
     {
      "year": "2026",
-     "sales": 433,
-     "collectors": 108,
-     "volume": 3805.31,
-     "primary": 3485.76,
-     "secondary": 319.55,
-     "median": 1.95,
+     "sales": 435,
+     "collectors": 109,
+     "volume": 4010.39,
+     "primary": 3686.7,
+     "secondary": 323.69,
+     "median": 1.96,
      "top": 351.16
     }
    ],
@@ -477,6 +477,15 @@ window.MARKET = {
      "url": "https://superrare.com/artwork/eth/0x46417675f2595e3A3c879B82948e9ed43B531d2a/5"
     },
     {
+     "title": "Urinal",
+     "chain": "Ethereum",
+     "sales": 1,
+     "volume": 200.94,
+     "high": 200.94,
+     "last": "2026-11-15",
+     "url": "https://superrare.com/artwork/eth/0x46417675f2595e3A3c879B82948e9ed43B531d2a/14"
+    },
+    {
      "title": "A House That Greg Built (Visiting Hours)",
      "chain": "Ethereum",
      "sales": 1,
@@ -502,29 +511,20 @@ window.MARKET = {
      "high": 110.84,
      "last": "2024-10-11",
      "url": "https://objkt.com/tokens/KT1B2s9hQeQwx3ttZ3wAJ9bR147HyPxpHy67/4"
-    },
-    {
-     "title": "A Window of A Lonely Person v2",
-     "chain": "Tezos",
-     "sales": 17,
-     "volume": 110.61,
-     "high": 23.71,
-     "last": "2026-07-21",
-     "url": "https://objkt.com/tokens/KT19M7ZKCqpT7Ly9MBk3Qwy4jgz7Zf4SrCCm/1"
     }
    ]
   },
   "eth": {
    "kpi": {
-    "volume": 3.645496,
-    "primary": 3.089752,
-    "secondary": 0.555743,
-    "tezos": 2.658117,
-    "ethereum": 0.987379,
-    "last12": 1.890613,
-    "prev12": 1.154638,
-    "yoy": 0.6374,
-    "median": 0.000888,
+    "volume": 3.757512,
+    "primary": 3.199752,
+    "secondary": 0.557759,
+    "tezos": 2.660133,
+    "ethereum": 1.097379,
+    "last12": 1.999201,
+    "prev12": 1.150723,
+    "yoy": 0.7373,
+    "median": 0.00089,
     "best": {
      "v": 0.142069,
      "title": "Mirum Ex Machina",
@@ -751,11 +751,11 @@ window.MARKET = {
     },
     {
      "m": "2026-11",
-     "tz": 0.003998,
-     "eth": 0.0,
-     "n": 7,
-     "ntz": 7,
-     "neth": 0
+     "tz": 0.006014,
+     "eth": 0.11,
+     "n": 9,
+     "ntz": 8,
+     "neth": 1
     }
    ],
    "yearly": [
@@ -781,11 +781,11 @@ window.MARKET = {
     },
     {
      "year": "2026",
-     "sales": 433,
-     "collectors": 108,
-     "volume": 1.68286,
-     "primary": 1.528336,
-     "secondary": 0.154523,
+     "sales": 435,
+     "collectors": 109,
+     "volume": 1.794875,
+     "primary": 1.638336,
+     "secondary": 0.156539,
      "median": 0.000941,
      "top": 0.142069
     }
@@ -855,6 +855,15 @@ window.MARKET = {
      "url": "https://superrare.com/artwork/eth/0x46417675f2595e3A3c879B82948e9ed43B531d2a/11"
     },
     {
+     "title": "Urinal",
+     "chain": "Ethereum",
+     "sales": 1,
+     "volume": 0.11,
+     "high": 0.11,
+     "last": "2026-11-15",
+     "url": "https://superrare.com/artwork/eth/0x46417675f2595e3A3c879B82948e9ed43B531d2a/14"
+    },
+    {
      "title": "A House That Greg Built (Visiting Hours)",
      "chain": "Ethereum",
      "sales": 1,
@@ -889,28 +898,19 @@ window.MARKET = {
      "high": 0.013958,
      "last": "2026-07-21",
      "url": "https://objkt.com/tokens/KT19M7ZKCqpT7Ly9MBk3Qwy4jgz7Zf4SrCCm/1"
-    },
-    {
-     "title": "春 (Haru) – Spring",
-     "chain": "Tezos",
-     "sales": 1,
-     "volume": 0.046307,
-     "high": 0.046307,
-     "last": "2025-04-01",
-     "url": "https://objkt.com/tokens/KT1U1Jnybr3ziLAsbGbWvXFms2kLLs1iYw5H/89"
     }
    ]
   },
   "xtz": {
    "kpi": {
-    "volume": 21591.044,
-    "primary": 18587.85,
-    "secondary": 3003.194,
-    "tezos": 13079.292,
-    "ethereum": 8511.752,
-    "last12": 14839.994,
-    "prev12": 4497.629,
-    "yoy": 2.2995,
+    "volume": 22543.084,
+    "primary": 19522.889,
+    "secondary": 3020.194,
+    "tezos": 13096.292,
+    "ethereum": 9446.792,
+    "last12": 15772.954,
+    "prev12": 4484.789,
+    "yoy": 2.517,
     "median": 3.99,
     "best": {
      "v": 1407.341,
@@ -1138,11 +1138,11 @@ window.MARKET = {
     },
     {
      "m": "2026-11",
-     "tz": 37.45,
-     "eth": 0.0,
-     "n": 7,
-     "ntz": 7,
-     "neth": 0
+     "tz": 54.45,
+     "eth": 935.04,
+     "n": 9,
+     "ntz": 8,
+     "neth": 1
     }
    ],
    "yearly": [
@@ -1168,12 +1168,12 @@ window.MARKET = {
     },
     {
      "year": "2026",
-     "sales": 433,
-     "collectors": 108,
-     "volume": 13564.339,
-     "primary": 12475.402,
-     "secondary": 1088.937,
-     "median": 5.35,
+     "sales": 435,
+     "collectors": 109,
+     "volume": 14516.379,
+     "primary": 13410.442,
+     "secondary": 1105.937,
+     "median": 5.99,
      "top": 1407.341
     }
    ],
@@ -1213,6 +1213,15 @@ window.MARKET = {
      "high": 952.248,
      "last": "2026-10-19",
      "url": "https://superrare.com/artwork/eth/0x46417675f2595e3A3c879B82948e9ed43B531d2a/10"
+    },
+    {
+     "title": "Urinal",
+     "chain": "Ethereum",
+     "sales": 1,
+     "volume": 935.04,
+     "high": 935.04,
+     "last": "2026-11-15",
+     "url": "https://superrare.com/artwork/eth/0x46417675f2595e3A3c879B82948e9ed43B531d2a/14"
     },
     {
      "title": "Serpentine Finance Future",
@@ -1276,15 +1285,6 @@ window.MARKET = {
      "high": 111.11,
      "last": "2026-07-21",
      "url": "https://objkt.com/tokens/KT19M7ZKCqpT7Ly9MBk3Qwy4jgz7Zf4SrCCm/1"
-    },
-    {
-     "title": "sffp.nksh - Serpentine Finance Future: Parade",
-     "chain": "Tezos",
-     "sales": 11,
-     "volume": 329.89,
-     "high": 29.99,
-     "last": "2026-10-07",
-     "url": "https://objkt.com/tokens/KT1XaCf6gkjFnKg3QmPfn6gep53moMvjkj1E/47460"
     }
    ]
   }
@@ -1427,8 +1427,8 @@ window.MARKET = {
   },
   {
    "m": "2026-11",
-   "ntz": 7,
-   "neth": 0
+   "ntz": 8,
+   "neth": 1
   }
  ],
  "forecast": {
@@ -1436,35 +1436,28 @@ window.MARKET = {
    {
     "key": "sr",
     "label": "1/1 on SuperRare",
-    "usd": 269.13,
-    "n": 9,
-    "note": "median of 9 SuperRare sales in 2026"
+    "usd": 264.11,
+    "n": 10,
+    "note": "median of 10 SuperRare sales in 2026"
    },
    {
     "key": "tzw",
-    "label": "Tezos work, editions summed",
-    "usd": 18.85,
-    "n": 81,
-    "note": "median of 81 works sold in 2026: edition price × editions · catches up toward SuperRare"
-   },
-   {
-    "key": "ed",
-    "label": "Edition on Tezos",
-    "usd": 1.75,
-    "n": 406,
-    "note": "median of 406 edition sales in 2026 · catches up too"
+    "label": "Tezos edition run",
+    "usd": 30.84,
+    "n": 65,
+    "note": "median of 65 edition works sold in 2026: highest edition price × editions outstanding"
    },
    {
     "key": "vol",
     "label": "Sales per year",
-    "usd": 4427.15,
+    "usd": 4620.41,
     "note": "last 12 months, same number of sales · Tezos part catches up"
    }
   ],
-  "volTz": 2041.56,
-  "volEth": 2385.59,
+  "volTz": 2033.88,
+  "volEth": 2586.53,
   "catchUp": {
-   "now": 0.07,
+   "now": 0.1168,
    "target": 0.25,
    "years": 5
   },
@@ -1472,7 +1465,7 @@ window.MARKET = {
    {
     "key": "bear",
     "label": "Bear",
-    "g0": 0.34,
+    "g0": 0.41,
     "gL": 0.02,
     "fade": 3
    },

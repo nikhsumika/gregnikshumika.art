@@ -1,5 +1,18 @@
 window.WORKS = [
  {
+  "title": "Urinal",
+  "year": "2026",
+  "series": 0,
+  "description": "Music: Enter Nikshumika - Urinal\n\nVideo: Gregory Nikshumika\n\n2026",
+  "editions": 1,
+  "interactive": true,
+  "platform": "SuperRare",
+  "url": "https://superrare.com/artwork/eth/0x46417675f2595e3A3c879B82948e9ed43B531d2a/14",
+  "images": [
+   "works/sr-0x46417675f2595e3A3c879B82948e9ed43B531d2a-14.jpg"
+  ]
+ },
+ {
   "title": "Attention Is All They Need",
   "year": "2026",
   "series": 0,
