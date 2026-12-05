@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Attention Is All They Need · Gregory Nikshumika · Play, setup and documentation</title>
+  <meta name="description" content="Attention Is All They Need (2026), a browser game by Gregory Nikshumika. Play link, setup, controls, walkthrough video, Collector's guide and exhibition rider.">
+  <link rel="canonical" href="https://gregnikshumika.art/attention/">
+  <meta name="author" content="Gregory Nikshumika">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#217346">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gregory Nikshumika">
+  <meta property="og:title" content="Attention Is All They Need · Gregory Nikshumika">
+  <meta property="og:description" content="A browser game where your gaze keeps them alive. Play link, controls, walkthrough and Collector's guide.">
+  <meta property="og:url" content="https://gregnikshumika.art/attention/">
+  <meta property="og:image" content="https://gregnikshumika.art/attention/poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@GregNikshumika">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../nikshumika-spreadsheet.css">
+  <style>
+    :root { --nk-font: Carlito, 'Segoe UI', Calibri, Arial, sans-serif; --rn: 40px; --ca: 168px; }
+    body { user-select: text; }
+    .title-bar .title .file { font-weight: 700; }
+    .title-bar .title .by { opacity: .8; }
+    .ribbon-tabs a { color: inherit; text-decoration: none; }
+
+    .colhdr { display: flex; position: sticky; top: 0; z-index: 3; height: var(--nk-h-col-header);
+      background: var(--nk-bg-header); border-bottom: 1px solid var(--nk-border-header); flex-shrink: 0; }
+    .colhdr span { display: flex; align-items: center; justify-content: center; font-size: var(--nk-font-size-xs);
+      color: var(--nk-text-dim); border-right: 1px solid var(--nk-border-col-header); }
+    .colhdr span:first-child { width: var(--rn); background: #f0f0f0; }
+    .colhdr span:nth-child(2) { width: var(--ca); }
+    .colhdr span:nth-child(3) { flex: 1; }
+    .colhdr span.hot { background: #d3e7d9; color: var(--nk-primary-dark); border-bottom: 2px solid var(--nk-primary); }
+
+    .kit { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--nk-bg-cell); }
+    .kit col.rn { width: var(--rn); } .kit col.a { width: var(--ca); }
+    .kit td { border: 1px solid var(--nk-border-cell); padding: 6px 10px; vertical-align: top; line-height: 1.5;
+      font-size: 13px; color: var(--nk-text-secondary); }
+    .kit td.rn { background: var(--nk-bg-header); color: var(--nk-text-faint); font-size: var(--nk-font-size-xs);
+      text-align: center; padding: 6px 0; border-color: var(--nk-border-row-header); }
+    .kit tr:hover td.rn { background: #d3e7d9; color: var(--nk-primary-dark); }
+    .kit td.k { font-weight: 700; color: var(--nk-primary-dark); background: var(--nk-bg-month); }
+    .kit tr.sec td { background: var(--nk-bg-cell-header); color: var(--nk-primary-dark); font-weight: 700;
+      font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; padding: 5px 10px; }
+    .kit tr.sec td.rn { background: var(--nk-bg-header); letter-spacing: 0; }
+    .kit tr.head td:not(.rn) { padding: 22px 14px 18px; }
+    .kit h1 { font-size: 30px; line-height: 1.15; color: var(--nk-text); font-weight: 700; margin: 0 0 4px; }
+    .kit .sub { color: var(--nk-text-muted); font-size: 14px; }
+    .kit .tag { font-style: italic; color: var(--nk-text-dim); margin-top: 10px; font-size: 14px; }
+    .kit a { color: var(--nk-primary); }
+    .kit ul, .kit ol { margin: 0; padding-left: 18px; }
+    .kit li + li { margin-top: 2px; }
+    .kit p { margin: 0; } .kit p + p { margin-top: 6px; }
+    .kit kbd { font-family: var(--nk-font); font-size: 11px; background: #f3f3f3; border: 1px solid #c8c8c8;
+      border-bottom-width: 2px; border-radius: 3px; padding: 0 5px; margin-right: 4px; color: var(--nk-text); white-space: nowrap; }
+    .keys { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; align-items: baseline; }
+    .play { display: inline-block; background: var(--nk-primary); color: #fff !important; text-decoration: none;
+      font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 12px; padding: 8px 22px;
+      border: 1px solid var(--nk-primary-dark); margin: 2px 8px 6px 0; }
+    .play:hover { background: var(--nk-primary-hover); }
+    .play.alt { background: #fff; color: var(--nk-primary) !important; border-color: var(--nk-primary); }
+    .url { font-family: Consolas, Menlo, monospace; font-size: 11px; color: var(--nk-text-muted); word-break: break-all; }
+    .note { background: #ffffe1; border: 1px solid #e0dca0; padding: 6px 9px; font-size: 12.5px; margin-top: 6px; }
+    video { width: 100%; max-width: 960px; display: block; background: #000; border: 1px solid var(--nk-border-major); }
+    .stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 12px; }
+    .stages b { color: var(--nk-primary-dark); display: inline-block; min-width: 28px; }
+    .sheet-tab { text-decoration: none; }
+    .sheet-tab.inactive:hover { background: #dde8dd; }
+
+    @media (max-width: 640px) {
+      :root { --rn: 26px; --ca: 92px; }
+      .title-bar .title .by, .title-bar .window-controls { display: none; }
+      .kit td { padding: 6px 7px; font-size: 12.5px; }
+      .kit h1 { font-size: 22px; }
+      .keys { grid-template-columns: 1fr; gap: 0 0; } .keys > span:nth-child(odd) { margin-top: 6px; }
+      .sheet-tab { padding: 3px 9px; }
+      .status-bar .right .hide-s { display: none; }
+    }
+    @media print {
+      body { height: auto; overflow: visible; display: block; }
+      .ribbon-tabs, .ribbon-collapse-line, .formula-bar, .sheet-tabs, .colhdr, video { display: none; }
+      .sheet-area, .grid-area { overflow: visible; display: block; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="title-bar">
+  <span class="icon">✦</span>
+  <h1 class="title"><span class="file">aiatn.nksh</span> — Attention Is All They Need <span class="by">by Gregory Nikshumika</span></h1>
+  <div class="window-controls" aria-hidden="true"><span>─</span><span>☐</span><span>✕</span></div>
+</header>
+
+<nav class="ribbon-tabs" aria-label="Menu">
+  <span><a href="../">Portfolio</a></span>
+  <span class="active">Home</span>
+  <span><a href="#play">Play</a></span>
+  <span><a href="#video">Video</a></span>
+  <span><a href="#rider">Rider</a></span>
+</nav>
+<div class="ribbon-collapse-line"></div>
+
+<div class="formula-bar">
+  <div class="name-box" id="nameBox">A1</div>
+  <div class="fx-label">fx</div>
+  <div class="formula-content" id="fx" style="display:flex;align-items:center">=ATTENTION("everyone")</div>
+</div>
+
+<main class="sheet-area">
+  <div class="grid-area" id="grid">
+    <div class="colhdr" aria-hidden="true"><span></span><span id="colA">A</span><span id="colB">B</span></div>
+    <table class="kit">
+      <colgroup><col class="rn"><col class="a"><col></colgroup>
+      <tbody>
+        <tr class="head" data-fx='="Attention Is All They Need"'><td class="rn">1</td><td colspan="2">
+          <h1>Attention Is All They Need</h1>
+          <div class="sub">Gregory Nikshumika · 2026 · browser game · single player</div>
+          <div class="tag">You're here to save them. Attention is all they need. Godspeed.</div>
+        </td></tr>
+
+        <tr class="sec" id="play"><td class="rn">2</td><td colspan="2">Play</td></tr>
+        <tr data-fx='=HYPERLINK("ipfs://…/media")'><td class="rn">3</td><td class="k">The work</td><td>
+          <a class="play" href="https://ipfs.transientusercontent.xyz/ipfs/bafybeid3o6tjb3c4lziqnd4tmt3y7rdy2hujvxw7yxn7p5ibbq3whucczu/media" target="_blank" rel="noopener">▶ Play in browser</a>
+          <div class="url">ipfs.transientusercontent.xyz/ipfs/bafybeid3o6tjb3c4lziqnd4tmt3y7rdy2hujvxw7yxn7p5ibbq3whucczu/media</div>
+        </td></tr>
+        <tr><td class="rn">4</td><td class="k">Install</td><td>Nothing to install, no account, no download. The whole game is one page that runs in the browser.</td></tr>
+        <tr><td class="rn">5</td><td class="k">Requirements</td><td>
+          <ul>
+            <li>A current desktop browser with WebGL. Chrome is recommended.</li>
+            <li>Sound on. Headphones are best.</li>
+            <li>Keyboard and mouse. Phones and tablets work too, with on-screen thumb controls.</li>
+          </ul>
+        </td></tr>
+        <tr><td class="rn">6</td><td class="k">Start</td><td>
+          <ol>
+            <li>Open the link and press <kbd>F</kbd> (or ☐ in the title bar) for full screen.</li>
+            <li>Choose <b>Start Game</b> to play, or <b>Art Mode</b> to watch the piece play itself.</li>
+            <li>Any key or click starts the stage. <kbd>Esc</kbd> pauses and gives the mouse back.</li>
+          </ol>
+        </td></tr>
+
+        <tr class="sec" id="controls"><td class="rn">7</td><td colspan="2">How to play</td></tr>
+        <tr><td class="rn">8</td><td class="k">The idea</td><td>
+          <p>Malevich-like figures stand, wander and wait. Each one lives on your attention: look at them and they fill up, look away and they fade. When it runs out, they fall dark.</p>
+          <p>Hold click to focus on one person. Keep enough of them seen to clear the stage. Each stage opens with a fly-over that states its goal; the score and goal stay top left, the names table on the right, the map bottom left.</p>
+        </td></tr>
+        <tr><td class="rn">9</td><td class="k">Desktop</td><td><div class="keys">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</span><span>move</span>
+          <span><kbd>Mouse</kbd></span><span>look</span>
+          <span><kbd>Hold click</kbd></span><span>focus your attention on one figure</span>
+          <span><kbd>Space</kbd></span><span>jump</span>
+          <span><kbd>Shift</kbd></span><span>walk slowly</span>
+          <span><kbd>E</kbd></span><span>pick up or set down your double</span>
+          <span><kbd>Esc</kbd> <kbd>P</kbd></span><span>pause</span>
+          <span><kbd>R</kbd></span><span>restart the stage</span>
+          <span><kbd>M</kbd> <kbd>F</kbd></span><span>sound on / off, full screen</span>
+        </div></td></tr>
+        <tr><td class="rn">10</td><td class="k">Touch</td><td><div class="keys">
+          <span><kbd>Left thumb</kbd></span><span>walk</span>
+          <span><kbd>Right thumb</kbd></span><span>look</span>
+          <span><kbd>Hold still</kbd></span><span>focus</span>
+          <span><kbd>▲</kbd></span><span>jump</span>
+          <span><kbd>E</kbd></span><span>take, hand over</span>
+        </div></td></tr>
+        <tr><td class="rn">11</td><td class="k">Stages</td><td>
+          <div class="stages">
+            <span><b>I</b>Invisi</span><span><b>II</b>Ventus</span><span><b>III</b>Satietas</span>
+            <span><b>IV</b>Numerus</span><span><b>V</b>Clamor</span><span><b>VI</b>Opinio</span>
+            <span><b>VII</b>Fluxus</span><span><b>VIII</b>Simulacra</span><span><b>IX</b>Mercatus</span>
+            <span><b>∞</b>Omnes</span>
+          </div>
+          <div class="note">Ten stages, each a sheet tab at the bottom of the window. They open in order: clear one to open the next. Stage I asks you to keep 5 of 11 seen for 2:00, and the walkthrough below shows it played through.</div>
+        </td></tr>
+
+        <tr class="sec" id="video"><td class="rn">12</td><td colspan="2">Documentation</td></tr>
+        <tr><td class="rn">13</td><td class="k">Walkthrough</td><td>
+          <video controls preload="metadata" playsinline poster="poster.jpg" src="walkthrough.mp4"></video>
+          <div style="margin-top:6px"><a href="walkthrough.mp4" download>Download the video (MP4, 1080p, 2:31)</a></div>
+        </td></tr>
+        <tr><td class="rn">14</td><td class="k">Collector's guide</td><td>
+          <a class="play alt" href="collectors-guide.pdf" target="_blank" rel="noopener">Open the guide (PDF)</a>
+          <div>The full manual, illustrated: every key, every stage and its goal, Art Mode, formulas and the secret sheets.</div>
+        </td></tr>
+
+        <tr class="sec" id="rider"><td class="rn">15</td><td colspan="2">Exhibition rider</td></tr>
+        <tr><td class="rn">16</td><td class="k">Option 1 · Playable</td><td>
+          <ul>
+            <li>One computer with a dedicated or recent integrated GPU, running Chrome</li>
+            <li>One screen, 24″ or larger, 1920×1080</li>
+            <li>Keyboard and mouse on a small table or plinth</li>
+            <li>Headphones (or small speakers if the space allows)</li>
+            <li>Power for the computer and screen. Internet only to load the page once; it can then run offline from a saved copy, which I can provide.</li>
+          </ul>
+        </td></tr>
+        <tr><td class="rn">17</td><td class="k">Option 2 · Unattended</td><td>
+          Same set-up, no keyboard needed: left untouched for 20 seconds, the start screen begins <b>Art Mode</b> and the piece plays itself; any key brings visitors back to the start. Or a tablet in a stand running the touch version.
+        </td></tr>
+        <tr><td class="rn">18</td><td class="k">Option 3 · Video</td><td>
+          The walkthrough above, looped on any screen.
+        </td></tr>
+
+        <tr class="sec"><td class="rn">19</td><td colspan="2">Contact</td></tr>
+        <tr><td class="rn">20</td><td class="k">Artist</td><td>
+          Gregory Nikshumika · <a href="mailto:gregorynikshumika@gmail.com">gregorynikshumika@gmail.com</a> · <a href="https://x.com/GregNikshumika" target="_blank" rel="noopener">@GregNikshumika</a> · <a href="../">gregnikshumika.art</a>
+        </td></tr>
+        <tr><td class="rn">21</td><td></td><td></td></tr>
+        <tr><td class="rn">22</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<div class="sheet-tabs">
+  <div class="sheet-tab-nav" aria-hidden="true"><span>◁</span><span>▷</span></div>
+  <a class="sheet-tab" href="#play" data-sec="play">Play</a>
+  <a class="sheet-tab inactive" href="#controls" data-sec="controls">How to play</a>
+  <a class="sheet-tab inactive" href="#video" data-sec="video">Video</a>
+  <a class="sheet-tab inactive" href="#rider" data-sec="rider">Rider</a>
+</div>
+
+<footer class="status-bar">
+  <span id="status">Ready</span>
+  <div class="right"><span class="hide-s">Gregory Nikshumika · 2026</span><span>100%</span></div>
+</footer>
+
+<script>
+(() => {
+  const grid = document.getElementById('grid'), nameBox = document.getElementById('nameBox'),
+        fx = document.getElementById('fx'), colA = document.getElementById('colA'), colB = document.getElementById('colB');
+  const tabs = [...document.querySelectorAll('.sheet-tab')];
+  const go = (s, smooth) => grid.scrollTo({ top: s.getBoundingClientRect().top - grid.getBoundingClientRect().top + grid.scrollTop - 22, behavior: smooth ? 'smooth' : 'auto' });
+  // Selecting a row shows it in the name box and formula bar, like a cell.
+  grid.addEventListener('click', e => {
+    const td = e.target.closest('td'); if (!td) return;
+    const tr = td.parentElement, rn = tr.querySelector('.rn')?.textContent || '1';
+    const col = td.classList.contains('k') ? 'A' : 'B';
+    nameBox.textContent = col + rn;
+    colA.classList.toggle('hot', col === 'A'); colB.classList.toggle('hot', col === 'B');
+    const text = tr.dataset.fx || (td.classList.contains('rn') ? '' : td.innerText.trim().split('\n')[0]);
+    fx.textContent = text || '=ATTENTION("everyone")';
+  });
+  // The tab of the section in view is the active one.
+  const secs = tabs.map(t => document.getElementById(t.dataset.sec));
+  const mark = () => {
+    const top = grid.getBoundingClientRect().top + 60; let i = 0;
+    secs.forEach((s, j) => { if (s.getBoundingClientRect().top <= top) i = j; });
+    if (grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 4) i = secs.length - 1;
+    tabs.forEach((t, j) => t.classList.toggle('inactive', j !== i));
+  };
+  grid.addEventListener('scroll', mark, { passive: true }); mark();
+  tabs.forEach(t => t.addEventListener('click', e => {
+    e.preventDefault(); go(document.getElementById(t.dataset.sec), true);
+    history.replaceState(null, '', '#' + t.dataset.sec);
+  }));
+  document.querySelectorAll('.ribbon-tabs a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); go(document.querySelector(a.getAttribute('href')), true);
+  }));
+  if (location.hash) { const s = document.querySelector(location.hash); if (s) go(s, false); }
+  const v = document.querySelector('video'), st = document.getElementById('status');
+  v.addEventListener('play', () => st.textContent = 'Playing walkthrough');
+  v.addEventListener('pause', () => st.textContent = 'Ready');
+})();
+</script>
+</body>
+</html>
