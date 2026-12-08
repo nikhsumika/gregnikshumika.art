@@ -100,4 +100,9 @@
     <image:image><image:loc>https://gregnikshumika.art/works/tz-KT1B2s9hQeQwx3ttZ3wAJ9bR147HyPxpHy67_10.jpg</image:loc></image:image>
     <image:image><image:loc>https://gregnikshumika.art/works/tz-KT1B2s9hQeQwx3ttZ3wAJ9bR147HyPxpHy67_1.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://gregnikshumika.art/eatart/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://gregnikshumika.art/eatart/og.jpg</image:loc></image:image>
+  </url>
 </urlset>

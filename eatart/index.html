@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EAT(ART) · Gregory Nikshumika</title>
+  <meta name="description" content="EAT(ART), an iPhone game by Gregory Nikshumika: a color puzzle hidden inside a spreadsheet. Consume the pixels of famous paintings to bring them back.">
+  <link rel="canonical" href="https://gregnikshumika.art/eatart/">
+  <meta name="author" content="Gregory Nikshumika">
+  <meta name="apple-itunes-app" content="app-id=6824311892">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#217346">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gregory Nikshumika">
+  <meta property="og:title" content="EAT(ART) · Gregory Nikshumika">
+  <meta property="og:description" content="A color puzzle hidden inside a spreadsheet. Consume the pixels of famous paintings to bring them back. On iPhone.">
+  <meta property="og:url" content="https://gregnikshumika.art/eatart/">
+  <meta property="og:image" content="https://gregnikshumika.art/eatart/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@GregNikshumika">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../nikshumika-spreadsheet.css">
+  <style>
+    :root { --nk-font: Carlito, 'Segoe UI', Calibri, Arial, sans-serif; --rn: 40px; --ca: 168px; }
+    body { user-select: text; }
+    .title-bar .title .file { font-weight: 700; }
+    .title-bar .title .by { opacity: .8; }
+    .ribbon-tabs a { color: inherit; text-decoration: none; }
+
+    .colhdr { display: flex; position: sticky; top: 0; z-index: 3; height: var(--nk-h-col-header);
+      background: var(--nk-bg-header); border-bottom: 1px solid var(--nk-border-header); flex-shrink: 0; }
+    .colhdr span { display: flex; align-items: center; justify-content: center; font-size: var(--nk-font-size-xs);
+      color: var(--nk-text-dim); border-right: 1px solid var(--nk-border-col-header); }
+    .colhdr span:first-child { width: var(--rn); background: #f0f0f0; }
+    .colhdr span:nth-child(2) { width: var(--ca); }
+    .colhdr span:nth-child(3) { flex: 1; }
+    .colhdr span.hot { background: #d3e7d9; color: var(--nk-primary-dark); border-bottom: 2px solid var(--nk-primary); }
+
+    .kit { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--nk-bg-cell); }
+    .kit col.rn { width: var(--rn); } .kit col.a { width: var(--ca); }
+    .kit td { border: 1px solid var(--nk-border-cell); padding: 6px 10px; vertical-align: top; line-height: 1.5;
+      font-size: 13px; color: var(--nk-text-secondary); }
+    .kit td.rn { background: var(--nk-bg-header); color: var(--nk-text-faint); font-size: var(--nk-font-size-xs);
+      text-align: center; padding: 6px 0; border-color: var(--nk-border-row-header); }
+    .kit tr:hover td.rn { background: #d3e7d9; color: var(--nk-primary-dark); }
+    .kit td.k { font-weight: 700; color: var(--nk-primary-dark); background: var(--nk-bg-month); }
+    .kit tr.sec td { background: var(--nk-bg-cell-header); color: var(--nk-primary-dark); font-weight: 700;
+      font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; padding: 5px 10px; }
+    .kit tr.sec td.rn { background: var(--nk-bg-header); letter-spacing: 0; }
+    .kit tr.head td:not(.rn) { padding: 22px 14px 18px; }
+    .kit h1 { font-size: 30px; line-height: 1.15; color: var(--nk-text); font-weight: 700; margin: 0 0 4px; }
+    .kit .sub { color: var(--nk-text-muted); font-size: 14px; }
+    .kit .tag { font-style: italic; color: var(--nk-text-dim); margin-top: 10px; font-size: 14px; }
+    .kit a { color: var(--nk-primary); }
+    .kit ul, .kit ol { margin: 0; padding-left: 18px; }
+    .kit li + li { margin-top: 2px; }
+    .kit p { margin: 0; } .kit p + p { margin-top: 6px; }
+    .kit kbd { font-family: var(--nk-font); font-size: 11px; background: #f3f3f3; border: 1px solid #c8c8c8;
+      border-bottom-width: 2px; border-radius: 3px; padding: 0 5px; margin-right: 4px; color: var(--nk-text); white-space: nowrap; }
+    .keys { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; align-items: baseline; }
+    .play { display: inline-block; background: var(--nk-primary); color: #fff !important; text-decoration: none;
+      font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 12px; padding: 8px 22px;
+      border: 1px solid var(--nk-primary-dark); margin: 2px 8px 6px 0; }
+    .play:hover { background: var(--nk-primary-hover); }
+    .play.alt { background: #fff; color: var(--nk-primary) !important; border-color: var(--nk-primary); }
+    .url { font-family: Consolas, Menlo, monospace; font-size: 11px; color: var(--nk-text-muted); word-break: break-all; }
+    .note { background: #ffffe1; border: 1px solid #e0dca0; padding: 6px 9px; font-size: 12.5px; margin-top: 6px; }
+      .stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 12px; }
+    .stages b { color: var(--nk-primary-dark); display: inline-block; min-width: 28px; }
+    .sheet-tab { text-decoration: none; }
+    .sheet-tab.inactive:hover { background: #dde8dd; }
+
+    @media (max-width: 640px) {
+      :root { --rn: 26px; --ca: 92px; }
+      .title-bar .title .by, .title-bar .window-controls { display: none; }
+      .kit td { padding: 6px 7px; font-size: 12.5px; }
+      .kit h1 { font-size: 22px; }
+      .keys { grid-template-columns: 1fr; gap: 0 0; } .keys > span:nth-child(odd) { margin-top: 6px; }
+      .sheet-tab { padding: 3px 9px; }
+      .status-bar .right .hide-s { display: none; }
+    }
+    @media print {
+      body { height: auto; overflow: visible; display: block; }
+      .ribbon-tabs, .ribbon-collapse-line, .formula-bar, .sheet-tabs, .colhdr { display: none; }
+      .sheet-area, .grid-area { overflow: visible; display: block; }
+    }
+  
+    :root { --ca: 250px; }
+    .kit h1 .r { color: #c43c3c; } .kit h1 .g { color: #2f7a43; } .kit h1 .b { color: #2c5ea8; }
+    .kit td.k { font-weight: 400; font-size: 15px; line-height: 1.45; color: var(--nk-text); padding: 14px 14px; }
+    .kit td.k b { color: var(--nk-primary-dark); }
+    .kit td.pics { padding: 12px; }
+    .kit img { display: block; width: 100%; height: auto; border: 1px solid var(--nk-border-major); background: #fff; }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 720px; }
+    .shots img { border-radius: 14px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; max-width: 860px; }
+    .wide { max-width: 960px; }
+    .small { font-size: 12.5px; color: var(--nk-text-muted); margin-top: 6px; }
+    @media (max-width: 640px) {
+      :root { --ca: 92px; }
+      .kit, .kit tbody { display: block; width: 100%; }
+      .kit colgroup { display: none; }
+      .kit tr { display: grid; grid-template-columns: var(--rn) minmax(0, 1fr); }
+      .kit tr > td.rn { grid-column: 1; grid-row: 1 / span 2; }
+      .kit tr > td:not(.rn) { grid-column: 2; }
+      .kit tr > td:empty + td:empty { display: none; }
+      .kit tr.pic td.k { padding: 10px 10px 4px; border-bottom: 0; }
+      .kit tr.pic td.pics { padding: 6px 10px 12px; border-top: 0; }
+      .shots { gap: 6px; } .shots img { border-radius: 8px; }
+      .pair { gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="title-bar">
+  <span class="icon">✦</span>
+  <h1 class="title"><span class="file">eatart.nksh</span> — EAT(ART) <span class="by">by Gregory Nikshumika</span></h1>
+  <div class="window-controls" aria-hidden="true"><span>─</span><span>☐</span><span>✕</span></div>
+</header>
+
+<nav class="ribbon-tabs" aria-label="Menu">
+  <span><a href="../">Portfolio</a></span>
+  <span class="active">Home</span>
+</nav>
+<div class="ribbon-collapse-line"></div>
+
+<div class="formula-bar">
+  <div class="name-box" id="nameBox">A1</div>
+  <div class="fx-label">fx</div>
+  <div class="formula-content" id="fx" style="display:flex;align-items:center">=EAT("art")</div>
+</div>
+
+<main class="sheet-area">
+  <div class="grid-area" id="grid">
+    <div class="colhdr" aria-hidden="true"><span></span><span id="colA">A</span><span id="colB">B</span></div>
+    <table class="kit">
+      <colgroup><col class="rn"><col class="a"><col></colgroup>
+      <tbody>
+        <tr class="head" data-fx='=EAT("art")'><td class="rn">1</td><td colspan="2">
+          <h1>EAT(<span class="r">A</span><span class="g">R</span><span class="b">T</span>)</h1>
+          <div class="sub">Gregory Nikshumika · 2026 · iPhone game</div>
+          <div class="tag">A new way to consume art.</div>
+          <div style="margin-top:14px">
+            <a class="play" href="https://apps.apple.com/app/id6824311892" target="_blank" rel="noopener">Download on the App Store</a>
+            <div class="small">Free to start. The full version is a one-time $4.99.</div>
+          </div>
+        </td></tr>
+
+        <tr class="pic" data-fx='=EAT("The Great Wave")'><td class="rn">2</td>
+          <td class="k">Every cell is a pixel of a famous painting. Mix <b>red</b>, <b>green</b> and <b>blue</b> precisely to match the color and consume it, one bite at a time.</td>
+          <td class="pics"><a href="img/wave.jpg"><img class="wide" src="img/wave.jpg" width="1600" height="900" loading="lazy" alt="Share card: The Great Wave as a grid of colored cells, consumed in 4 sections, with its R, G and B dials."></a></td>
+        </tr>
+
+        <tr class="pic" data-fx='=PIXELATE("everything")'><td class="rn">3</td>
+          <td class="k">Gregory Nikshumika pixelated 104 masterpieces. Consume his pixels to bring them back. He leaves notes and letters along the way.</td>
+          <td class="pics"><div class="shots">
+            <img src="img/1-play.jpg" width="600" height="1303" loading="lazy" alt="Playing: the R, G and B dials under a pixelated painting.">
+            <img src="img/5-greg-taunt.jpg" width="600" height="1303" loading="lazy" alt="One of Gregory's notes over a pixelated painting.">
+            <img src="img/3-greg-letter.jpg" width="600" height="1303" loading="lazy" alt="Gregory's opening letter to the Museum.">
+          </div></td>
+        </tr>
+
+        <tr class="pic" data-fx='=TODAY()'><td class="rn">4</td>
+          <td class="k">A new painting every day. In <b>Blank Sheet</b> every painting starts empty: paint it back and name it before it's done.</td>
+          <td class="pics"><div class="shots">
+            <img src="img/4-menu.jpg" width="600" height="1303" loading="lazy" alt="The menu: Seasons, Daily, Blank Sheet and more.">
+            <img src="img/7-blank-sheet.jpg" width="600" height="1303" loading="lazy" alt="Blank Sheet: a painting two-thirds painted back, with higher, lower and close signs.">
+            <img src="img/2-restored.jpg" width="600" height="1303" loading="lazy" alt="A restored painting, lit from behind.">
+          </div></td>
+        </tr>
+
+        <tr class="pic" data-fx='=AUDIT("EA-255")'><td class="rn">5</td>
+          <td class="k">Share what you consume: a card, or <b>Form EA-255</b>, a Statement of Aesthetic Consumption.</td>
+          <td class="pics"><div class="pair">
+            <a href="img/straw.jpg"><img src="img/straw.jpg" width="900" height="1125" loading="lazy" alt="Share card: Van Gogh's Self-Portrait with a Straw Hat, consumed, three stars."></a>
+            <a href="img/audit.jpg"><img src="img/audit.jpg" width="1000" height="1414" loading="lazy" alt="Form EA-255, an artwork audit report for The Great Wave, stamped Consumed."></a>
+          </div></td>
+        </tr>
+
+        <tr data-fx='=HYPERLINK("mailto:gregorynikshumika@gmail.com")'><td class="rn">6</td><td colspan="2" style="font-size:12.5px">
+          No ads, no account, no data collected · <a href="https://nikhsumika.github.io/eatart/privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="mailto:gregorynikshumika@gmail.com">gregorynikshumika@gmail.com</a> · <a href="https://x.com/GregNikshumika" target="_blank" rel="noopener">@GregNikshumika</a>
+        </td></tr>
+        <tr><td class="rn">7</td><td></td><td></td></tr>
+        <tr><td class="rn">8</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<div class="sheet-tabs">
+  <div class="sheet-tab-nav" aria-hidden="true"><span>◁</span><span>▷</span></div>
+  <a class="sheet-tab inactive" href="../">Portfolio</a>
+  <span class="sheet-tab">EAT(ART)</span>
+</div>
+
+<footer class="status-bar">
+  <span id="status">Ready</span>
+  <div class="right"><span class="hide-s">Gregory Nikshumika · 2026</span><span>100%</span></div>
+</footer>
+
+<script>
+(() => {
+  const grid = document.getElementById('grid'), nameBox = document.getElementById('nameBox'),
+        fx = document.getElementById('fx'), colA = document.getElementById('colA'), colB = document.getElementById('colB');
+  // Selecting a row shows it in the name box and formula bar, like a cell.
+  grid.addEventListener('click', e => {
+    const td = e.target.closest('td'); if (!td) return;
+    const tr = td.parentElement, rn = tr.querySelector('.rn')?.textContent || '1';
+    const col = td.classList.contains('k') ? 'A' : 'B';
+    nameBox.textContent = col + rn;
+    colA.classList.toggle('hot', col === 'A'); colB.classList.toggle('hot', col === 'B');
+    fx.textContent = tr.dataset.fx || '=EAT("art")';
+  });
+})();
+</script>
+</body>
+</html>

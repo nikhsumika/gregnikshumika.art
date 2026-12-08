@@ -324,7 +324,9 @@
   }
 
   function renderTabs() {
+    // EAT(ART) is its own page (eatart/), so its tab is a plain link, placed before About
     $("sheetTabs").innerHTML = SHEETS.map((s) =>
+      (s.key === "about" ? '<a href="eatart/" class="sheet-tab inactive">EAT(ART)</a>' : "") +
       `<a href="#${s.key}" class="sheet-tab ${s.key === state.sheet ? "active-tab" : "inactive"}" data-sheet="${s.key}"${s.key === state.sheet ? ' aria-current="page"' : ""}>${s.label}</a>`
     ).join("") + '<span class="sheet-tab add" aria-hidden="true">+</span>';
   }
