@@ -71,8 +71,16 @@
     .note { background: #ffffe1; border: 1px solid #e0dca0; padding: 6px 9px; font-size: 12.5px; margin-top: 6px; }
       .stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 12px; }
     .stages b { color: var(--nk-primary-dark); display: inline-block; min-width: 28px; }
-    .sheet-tab { text-decoration: none; }
+    /* Bottom tabs match the main workbook (site.css) */
+    .sheet-tabs { height: 31px; overflow-x: auto; scrollbar-width: none; font-family: 'Segoe UI', Calibri, Carlito, Arial, sans-serif; }
+    .sheet-tab-list { display: flex; gap: 1px; align-self: flex-start; }
+    .sheet-tab { text-decoration: none; display: block; font-size: 13.75px; }
     .sheet-tab.inactive:hover { background: #dde8dd; }
+    .sheet-tab.add { padding: 3px 9px; background: none; border-color: transparent; color: var(--nk-text-ghost); cursor: default; }
+    @media (max-width: 700px) {
+      .sheet-tab-nav, .sheet-tab.add { display: none !important; }
+      .sheet-tab { padding: 3px 10px; }
+    }
 
     @media (max-width: 640px) {
       :root { --rn: 26px; --ca: 92px; }
@@ -80,7 +88,6 @@
       .kit td { padding: 6px 7px; font-size: 12.5px; }
       .kit h1 { font-size: 22px; }
       .keys { grid-template-columns: 1fr; gap: 0 0; } .keys > span:nth-child(odd) { margin-top: 6px; }
-      .sheet-tab { padding: 3px 9px; }
       .status-bar .right .hide-s { display: none; }
     }
     @media print {
@@ -194,8 +201,15 @@
 
 <div class="sheet-tabs">
   <div class="sheet-tab-nav" aria-hidden="true"><span>◁</span><span>▷</span></div>
-  <a class="sheet-tab inactive" href="../">Portfolio</a>
-  <span class="sheet-tab">EAT(ART)</span>
+  <nav class="sheet-tab-list" aria-label="Sheets">
+    <a class="sheet-tab inactive" href="../">Index</a>
+    <a class="sheet-tab inactive" href="../#works">Works</a>
+    <a class="sheet-tab inactive" href="../#gallery">Gallery</a>
+    <a class="sheet-tab inactive" href="../#market">Market</a>
+    <a class="sheet-tab active-tab" href="./" aria-current="page">EAT(ART)</a>
+    <a class="sheet-tab inactive" href="../#about">About</a>
+    <span class="sheet-tab add" aria-hidden="true">+</span>
+  </nav>
 </div>
 
 <footer class="status-bar">
